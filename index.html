@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Multi-Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between p-4 font-sans">
+
+    <!-- Top Developer Info (Mandatory Requirement) -->
+    <header class="max-w-md w-full mx-auto bg-slate-900/80 backdrop-blur-md border border-slate-700/50 p-4 rounded-2xl shadow-xl text-center mb-6">
+        <h2 class="text-xs uppercase tracking-widest text-indigo-400 font-bold mb-1">Developer Profile</h2>
+        <h1 class="text-xl font-extrabold text-white">MO. ARMAN KHAN</h1>
+        <p class="text-sm text-slate-400 mt-1">
+            <i class="fa-regular fa-envelope text-indigo-400 mr-1"></i> aramanakhana039@gmail.com
+        </p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-md w-full mx-auto bg-slate-900/90 backdrop-blur-md border border-slate-700/80 p-6 rounded-3xl shadow-2xl flex-grow flex flex-col justify-between">
+        
+        <!-- Navigation Tabs -->
+        <div class="flex bg-slate-800 p-1 rounded-xl mb-6 text-sm font-medium">
+            <button onclick="switchTab('basic')" id="tab-basic" class="flex-1 py-2 rounded-lg text-center bg-indigo-600 text-white transition-all">Basic</button>
+            <button onclick="switchTab('gst')" id="tab-gst" class="flex-1 py-2 rounded-lg text-center text-slate-400 hover:text-white transition-all">GST</button>
+            <button onclick="switchTab('age')" id="tab-age" class="flex-1 py-2 rounded-lg text-center text-slate-400 hover:text-white transition-all">Age</button>
+        </div>
+
+        <!-- 1. Basic Calculator Screen -->
+        <div id="calc-basic" class="flex-grow flex flex-col justify-end">
+            <div class="w-full bg-slate-950 p-4 rounded-2xl mb-4 text-right border border-slate-800">
+                <div id="calc-history" class="text-sm text-slate-500 h-6 overflow-hidden"></div>
+                <div id="calc-display" class="text-3xl font-bold text-white overflow-x-auto whitespace-nowrap">0</div>
+            </div>
+            <!-- Pad -->
+            <div class="grid grid-cols-4 gap-3">
+                <button onclick="pressClear()" class="bg-rose-500/20 hover:bg-rose-500/30 text-rose-400 font-bold p-4 rounded-xl text-lg transition-all">C</button>
+                <button onclick="pressOp('/')" class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 font-bold p-4 rounded-xl text-lg transition-all">/</button>
+                <button onclick="pressOp('*')" class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 font-bold p-4 rounded-xl text-lg transition-all">*</button>
+                <button onclick="pressBackspace()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-4 rounded-xl text-lg transition-all"><i class="fa-solid fa-backspace"></i></button>
+                
+                <button onclick="pressNum('7')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">7</button>
+                <button onclick="pressNum('8')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">8</button>
+                <button onclick="pressNum('9')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">9</button>
+                <button onclick="pressOp('-')" class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 font-bold p-4 rounded-xl text-lg transition-all">-</button>
+                
+                <button onclick="pressNum('4')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">4</button>
+                <button onclick="pressNum('5')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">5</button>
+                <button onclick="pressNum('6')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">6</button>
+                <button onclick="pressOp('+')" class="bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-400 font-bold p-4 rounded-xl text-lg transition-all">+</button>
+                
+                <button onclick="pressNum('1')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">1</button>
+                <button onclick="pressNum('2')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">2</button>
+                <button onclick="pressNum('3')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">3</button>
+                <button onclick="pressEqual()" class="row-span-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold p-4 rounded-xl text-xl flex items-center justify-center transition-all">=</button>
+                
+                <button onclick="pressNum('0')" class="col-span-2 bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">0</button>
+                <button onclick="pressNum('.')" class="bg-slate-800 hover:bg-slate-700 text-white p-4 rounded-xl text-lg font-medium transition-all">.</button>
+            </div>
+        </div>
+
+        <!-- 2. GST Calculator -->
+        <div id="calc-gst" class="hidden space-y-4">
+            <div>
+                <label class="block text-xs text-slate-400 mb-1">Amount (₹)</label>
+                <input type="number" id="gst-amount" placeholder="e.g. 1000" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-500">
+            </div>
+            <div>
+                <label class="block text-xs text-slate-400 mb-1">GST Rate (%)</label>
+                <select id="gst-rate" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-500">
+                    <option value="5">5%</option>
+                    <option value="12">12%</option>
+                    <option value="18" selected>18%</option>
+                    <option value="28">28%</option>
+                </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <button onclick="calculateGST(true)" class="bg-indigo-600 p-3 rounded-xl font-medium text-sm">Add GST</button>
+                <button onclick="calculateGST(false)" class="bg-slate-800 border border-slate-700 p-3 rounded-xl font-medium text-sm">Remove GST</button>
+            </div>
+            <div id="gst-result" class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2 mt-4 hidden">
+                <div class="flex justify-between text-sm"><span class="text-slate-400">CGST:</span><span id="res-cgst" class="font-bold">₹0</span></div>
+                <div class="flex justify-between text-sm"><span class="text-slate-400">SGST:</span><span id="res-sgst" class="font-bold">₹0</span></div>
+                <div class="flex justify-between border-t border-slate-800 pt-2 text-base"><span class="text-indigo-400 font-semibold">Total Amount:</span><span id="res-total" class="font-bold text-white">₹0</span></div>
+            </div>
+        </div>
+
+        <!-- 3. Age Calculator -->
+        <div id="calc-age" class="hidden space-y-4">
+            <div>
+                <label class="block text-xs text-slate-400 mb-1">Select Date of Birth</label>
+                <input type="date" id="dob-input" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-500">
+            </div>
+            <button onclick="calculateAge()" class="w-full bg-indigo-600 p-3 rounded-xl font-medium text-sm transition-all">Calculate Age</button>
+            <div id="age-result" class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center mt-4 hidden">
+                <p class="text-xs text-slate-400">Your Current Age</p>
+                <p id="res-age-text" class="text-xl font-bold text-emerald-400 mt-1"></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mandatory Mandatory Company Link Button -->
+    <footer class="max-w-md w-full mx-auto text-center mt-6">
+        <a href="https://digitalheroesco.com" target="_blank" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg hover:shadow-indigo-500/20 transition-all text-sm w-full justify-center">
+            Built for Digital Heroes <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+        </a>
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        // Tab Switcher
+        function switchTab(tab) {
+            ['basic', 'gst', 'age'].forEach(t => {
+                document.getElementById(`calc-${t}`).classList.add('hidden');
+                document.getElementById(`tab-${t}`).classList.remove('bg-indigo-600', 'text-white');
+                document.getElementById(`tab-${t}`).classList.add('text-slate-400');
+            });
+            document.getElementById(`calc-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).classList.add('bg-indigo-600', 'text-white');
+            document.getElementById(`tab-${tab}`).classList.remove('text-slate-400');
+        }
+
+        // Basic Calculator Core
+        let display = document.getElementById('calc-display');
+        let history = document.getElementById('calc-history');
+        let currentInput = '0';
+
+        function pressNum(num) {
+            if (currentInput === '0' && num !== '.') currentInput = num;
+            else currentInput += num;
+            updateDisplay();
+        }
+        function pressOp(op) {
+            let lastChar = currentInput.slice(-1);
+            if (['+','-','*','/'].includes(lastChar)) currentInput = currentInput.slice(0, -1) + op;
+            else currentInput += op;
+            updateDisplay();
+        }
+        function pressClear() { currentInput = '0'; history.innerText = ''; updateDisplay(); }
+        function pressBackspace() { 
+            currentInput = currentInput.length > 1 ? currentInput.slice(0, -1) : '0'; 
+            updateDisplay(); 
+        }
+        function pressEqual() {
+            try {
+                let result = eval(currentInput);
+                history.innerText = currentInput + ' =';
+                currentInput = Number(result.toFixed(4)).toString();
+            } catch {
+                currentInput = 'Error';
+            }
+            updateDisplay();
+        }
+        function updateDisplay() { display.innerText = currentInput; }
+
+        // GST Core
+        function calculateGST(isAdd) {
+            let amt = parseFloat(document.getElementById('gst-amount').value);
+            let rate = parseFloat(document.getElementById('gst-rate').value);
+            if (isNaN(amt) || amt <= 0) return alert('Please enter a valid amount');
+            
+            let gstAmt = isAdd ? (amt * (rate / 100)) : (amt - (amt * (100 / (100 + rate))));
+            let total = isAdd ? (amt + gstAmt) : amt;
+            if(!isAdd) amt = total - gstAmt;
+
+            document.getElementById('res-cgst').innerText = '₹' + (gstAmt/2).toFixed(2);
+            document.getElementById('res-sgst').innerText = '₹' + (gstAmt/2).toFixed(2);
+            document.getElementById('res-total').innerText = '₹' + total.toFixed(2);
+            document.getElementById('gst-result').classList.remove('hidden');
+        }
+
+        // Age Core
+        function calculateAge() {
+            let dobValue = document.getElementById('dob-input').value;
+            if (!dobValue) return alert('Please select a date');
+            let dob = new Date(dobValue);
+            let diff = Date.now() - dob.getTime();
+            let ageDate = new Date(diff);
+            let years = Math.abs(ageDate.getUTCFullYear() - 1970);
+            let months = ageDate.getUTCMonth();
+            let days = ageDate.getUTCDate() - 1;
+
+            document.getElementById('res-age-text').innerText = `${years} Years, ${months} Months, ${days} Days`;
+            document.getElementById('age-result').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
